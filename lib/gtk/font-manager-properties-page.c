@@ -286,7 +286,41 @@ construct_end_child (FontManagerPropertiesPage *self)
     font_manager_widget_set_margin(self->designer_label, FONT_MANAGER_DEFAULT_MARGIN * 2);
     gtk_widget_set_margin_start(child2, FONT_MANAGER_DEFAULT_MARGIN * 1.5);
     gtk_widget_set_margin_end(child2, FONT_MANAGER_DEFAULT_MARGIN * 1.5);
+
+
+    /* Área de renomeação do MVP (Issue #275) dentro de construct_end_child */
+    self->rename_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, FONT_MANAGER_DEFAULT_MARGIN);
+    font_manager_widget_set_margin(self->rename_box, FONT_MANAGER_DEFAULT_MARGIN);
+
+    self->rename_button = gtk_button_new_with_label(_("Rename"));
+    self->rename_entry = gtk_entry_new();
+    gtk_entry_set_placeholder_text(GTK_ENTRY(self->rename_entry), _("New font family name"));
+
+    self->confirm_button = gtk_button_new_with_label(_("Save"));
+    gtk_widget_add_css_class(self->confirm_button, FONT_MANAGER_STYLE_CLASS_SUGGESTED_ACTION);
+
+    self->cancel_button = gtk_button_new_with_label(_("Cancel"));
+
+    self->rename_error_label = gtk_label_new(NULL);
+    gtk_widget_add_css_class(self->rename_error_label, FONT_MANAGER_STYLE_CLASS_DESTRUCTIVE_ACTION);
+    gtk_label_set_xalign(GTK_LABEL(self->rename_error_label), 0.0);
+    font_manager_widget_set_margin(self->rename_error_label, FONT_MANAGER_DEFAULT_MARGIN);
+    gtk_widget_set_visible(self->rename_error_label, FALSE);
+
+    gtk_box_append(GTK_BOX(self->rename_box), self->rename_button);
+    gtk_box_append(GTK_BOX(self->rename_box), self->rename_entry);
+    gtk_box_append(GTK_BOX(self->rename_box), self->confirm_button);
+    gtk_box_append(GTK_BOX(self->rename_box), self->cancel_button);
+
+    gtk_box_append(GTK_BOX(child2), self->rename_box);
+    gtk_box_append(GTK_BOX(child2), self->rename_error_label);
+
+    g_signal_connect(self->rename_button, "clicked", G_CALLBACK(on_rename_start_clicked), self);
+    g_signal_connect(self->confirm_button, "clicked", G_CALLBACK(on_rename_confirm_clicked), self);
+    g_signal_connect(self->cancel_button, "clicked", G_CALLBACK(on_rename_cancel_clicked), self);
     return child2;
+
+    
 }
 
 static void
