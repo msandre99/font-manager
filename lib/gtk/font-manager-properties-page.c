@@ -137,7 +137,7 @@ on_rename_confirm_clicked (GtkButton *button, FontManagerPropertiesPage *self)
     const gchar *candidate = gtk_editable_get_text(GTK_EDITABLE(self->rename_entry));
     const gchar *reason = NULL;
 
-  if (!is_valid_font_name(candidate, &reason)) { {
+  if (!is_valid_font_name(candidate, &reason)){
         if (self->rename_error_label) {
             gtk_label_set_text(GTK_LABEL(self->rename_error_label), reason);
             gtk_widget_set_visible(self->rename_error_label, TRUE);
