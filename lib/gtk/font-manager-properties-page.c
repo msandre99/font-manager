@@ -58,6 +58,8 @@ enum
     NUM_SIGNALS
 };
 
+static guint signals[NUM_SIGNALS] = { 0, };
+
 static gboolean
 is_valid_font_name (const gchar *name, const gchar **reason)
 {
@@ -157,7 +159,7 @@ on_rename_confirm_clicked (GtkButton *button, FontManagerPropertiesPage *self)
     g_signal_emit(self, signals[FONT_RENAMED], 0, old_name ? old_name : "", new_name);
 }
 
-static guint signals[NUM_SIGNALS] = { 0, };
+
 
 G_DEFINE_TYPE(FontManagerPropertiesPage, font_manager_font_properties_page, GTK_TYPE_WIDGET)
 
