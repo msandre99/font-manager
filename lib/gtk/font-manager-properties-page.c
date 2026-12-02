@@ -59,6 +59,7 @@ enum
 };
 
 static guint signals[NUM_SIGNALS] = { 0, };
+static void update (FontManagerPropertiesPage *self);
 
 static gboolean
 is_valid_font_name (const gchar *name, const gchar **reason)
