@@ -1,6 +1,12 @@
+renamer_vala = configure_file(
+    input: '../src/font-manager/FontFileRenamer.vala',
+    output: 'FontFileRenamer.vala',
+    copy: true,
+)
+
 rename_test = executable(
     'test-rename-font',
-    ['test-rename-font.vala', '../src/font-manager/FontFileRenamer.vala'],
+    ['test-rename-font.vala', renamer_vala],
     dependencies: [
         dependency('glib-2.0'),
         dependency('gio-2.0'),
