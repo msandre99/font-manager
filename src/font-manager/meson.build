@@ -8,6 +8,7 @@ result = run_command(python, '-c', list_vala_sources, check: true)
 font_manager_sources = result.stdout().strip().split('\n')
 
 dependencies = [ vapi, vala_deps ]
+dependencies += meson.get_compiler('vala').find_library('posix')
 
 if get_option('adwaita')
     dependencies += adwaita
