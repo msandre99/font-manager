@@ -360,6 +360,57 @@ namespace FontManager {
             return;
         }
 
+
+        void rename_font_file (Gtk.Widget widget, string? action, Variant? parameter) {
+            if (parameter == null)
+                return;
+
+            string filepath = parameter.get_string ();
+            if (filepath == "")
+                return;
+
+            var renamer = new FontFileRenamer ();
+            try {
+                string canonical_parent;
+                renamer.validate_source_file (filepath, out canonical_parent);
+            } catch (RenameError e) {
+                warning ("Cannot rename font file: %s", e.message);
+                return;
+            }
+
+            int face_count = count_faces_sharing_filepath (filepath);
+            var dialog = new RenameFontDialog (this, filepath, face_count, renamer);
+            dialog.file_renamed.connect ((old_path, new_path) => {
+                refresh_after_file_rename (old_path, new_path);
+            });
+            dialog.present ();
+            return;
+        }
+
+        int count_faces_sharing_filepath (string filepath) {
+            if (available_fonts == null)
+                return 1;
+
+            int count = 0;
+            uint len = available_fonts.get_length ();
+            for (uint i = 0; i < len; i++) {
+                var obj = available_fonts.get_object_element (i);
+                if (obj != null && obj.has_member ("filepath") &&
+                    obj.get_string_member ("filepath") == filepath) {
+                    count++;
+                }
+            }
+            return (count > 0) ? count : 1;
+        }
+
+        void refresh_after_file_rename (string old_path, string new_path) {
+            update_font_configuration ();
+            get_default_application ().reload ();
+            return;
+        }
+
+
+
         void on_mode_changed (ParamSpec pspec) {
             string mode_label = Markup.escape_text(mode.to_translatable_string());
             header_widgets.main_menu_label.set_markup(@"<b>$mode_label</b>");
