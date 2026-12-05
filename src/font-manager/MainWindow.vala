@@ -132,6 +132,9 @@ namespace FontManager {
             install_action("export", null, (Gtk.WidgetActionActivateFunc) export);
             install_action("reload", null, (Gtk.WidgetActionActivateFunc) reload);
             install_action("focus-search", null, (Gtk.WidgetActionActivateFunc) focus_search);
+
+            install_action("rename-font-file", "s", (Gtk.WidgetActionActivateFunc) rename_font_file);
+
             install_property_action("mode", "mode");
             install_property_action("show-preferences", "show-preferences");
             uint [] mode_accels = { Gdk.Key.@1, Gdk.Key.@2, Gdk.Key.@3, Gdk.Key.@4 };
