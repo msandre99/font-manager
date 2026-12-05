@@ -110,6 +110,8 @@ subdir('extensions')
 subdir('help')
 subdir('data')
 
+subdir('tests')
+
 if get_option('enable-nls')
     subdir('po')
 endif
