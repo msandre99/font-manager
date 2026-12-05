@@ -609,6 +609,7 @@ namespace FontManager {
                  if (!(selected_item is Family)) {
                     var font = get_selected_font ();
                     if (font != null && font.filepath != null) {
+                        update_rename_sensitivity ();
                         var rename_item = new GLib.MenuItem (_("Rename File…"), null);
                         rename_item.set_action_and_target_value (
                             "rename-font-file",
