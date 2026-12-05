@@ -605,6 +605,11 @@ namespace FontManager {
                     menu.append_item(menu_items.data[FontListMenuItem.INSTALL]);
                 menu.append_item(menu_items.data[FontListMenuItem.COPY]);
                 menu.append_item(menu_items.data[FontListMenuItem.SHOW]);
+
+                if (!(selected_item is Family)) {
+                    menu.append(_("Rename File…"), "win.rename-font-file");
+                }
+
                 if (user_actions != null && user_actions.get_n_items() > 0) {
                     var action_menu = new GLib.Menu();
                     var submenu = new GLib.MenuItem.submenu(_("Actions"), action_menu);
