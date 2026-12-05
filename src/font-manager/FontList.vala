@@ -765,9 +765,38 @@ namespace FontManager {
             return;
         }
 
+
+        void update_rename_sensitivity () {
+            var win = this.get_root () as Gtk.Widget;
+            if (win == null)
+                return;
+
+            if (selected_item == null || selected_item is Family) {
+                win.action_set_enabled ("rename-font-file", false);
+                return;
+            }
+
+            var font = get_selected_font ();
+            if (font == null || font.filepath == null) {
+                win.action_set_enabled ("rename-font-file", false);
+                return;
+            }
+
+            var renamer = new FontFileRenamer ();
+            try {
+                string canonical_parent;
+                renamer.validate_source_file (font.filepath, out canonical_parent);
+                win.action_set_enabled ("rename-font-file", true);
+            } catch (RenameError e) {
+                win.action_set_enabled ("rename-font-file", false);
+            }
+        }
+
+
         protected override void on_selection_changed (uint position, uint n_items) {
             base.on_selection_changed(position, n_items);
             update_remove_sensitivity();
+            update_rename_sensitivity();
             return;
         }
 
